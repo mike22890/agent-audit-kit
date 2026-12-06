@@ -1,0 +1,25 @@
+# agent-audit-kit
+
+Standalone checks for AI agents that modify themselves or run scheduled jobs. A cron silent-failure detector and a pre-commit gate for self-modification, each with a self-check that proves the install works.
+
+Run `python scripts/selfcheck.py` after install. Five PASS lines means the tools are live; FAIL means the install is broken.
+
+## Key facts
+
+- No dependencies, no network, no API key. Python 3.9+.
+- Home directory resolution: HERMES_HOME env var, then %LOCALAPPDATA%\hermes, then ~/.hermes.
+- cron_watchdog reads cron/jobs.json and cron/executions.db, never writes to them.
+- accept_gate refuses a self-modification with exit code 2 unless given a paired A/B artifact or a rerunnable probe command.
+- selfcheck uses a temporary home directory and removes the test ledger it writes.
+
+## What it does not do
+
+- It does not fix persona drift or tone.
+- It does not install itself into an agent; you wire it to a cron or hook.
+- It does not score whether a change helped, only whether evidence exists.
+
+## Full documentation
+
+See README.md in the repository.
+
+License: MIT.
