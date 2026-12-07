@@ -1,6 +1,25 @@
 # Agent Audit Kit
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.9%2B-green.svg)](README.md) [![Stdlib only](https://img.shields.io/badge/runtime-stdlib-brightgreen.svg)](README.md)
+
 Two standalone checks for AI agents that modify themselves or run on a schedule — plus a self-check that proves the install actually works.
+
+> One of a three-part chain: [agent-self-audit](https://github.com/mike22890/agent-self-audit) (is the guardrail actually used?) → **this one** (did a self-change get evidence, and is a scheduled agent silently failing?) → [agent-delivery-gate](https://github.com/mike22890/agent-delivery-gate) (is the deliverable real?).
+
+**Proof, not promise.** Run this after cloning:
+
+```
+$ python scripts/selfcheck.py
+[PASS] 独立导入: _h.HOME=<temp dir>
+[PASS] cron 体检: exit=0, checks=1, red=0
+[PASS] 缺证据拒绝: exit=2 (期望 2)
+[PASS] 有探针放行: exit=0, 落账=True
+[PASS] 清理测试账: 测试账目已删除
+
+5 项，FAIL 0
+```
+
+Five PASS means the scripts are live in an isolated home, not broken or wired to nothing. If any fails, the install is broken — do not wire it into an agent.
 
 Most "agent guardrail" packages ship a skill file you drop in and hope for the best. This one ships runnable commands with a `selfcheck` that fails loudly if the tools are broken or wired to nothing.
 
