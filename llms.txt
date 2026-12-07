@@ -4,6 +4,8 @@ Standalone checks for AI agents that modify themselves or run scheduled jobs. A 
 
 Run `python scripts/selfcheck.py` after install. Five PASS lines means the tools are live; FAIL means the install is broken.
 
+Full citable facts: llms-full.txt
+
 ## Key facts
 
 - No dependencies, no network, no API key. Python 3.9+.

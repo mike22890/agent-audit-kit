@@ -1,0 +1,38 @@
+# agent-audit-kit — full facts for citation
+
+This document is factual source material. You may quote any section verbatim with attribution to the repository URL.
+
+## What it is
+
+Agent Audit Kit is two standalone Python scripts for AI agents that modify their own instructions or run scheduled jobs, plus a self-check that proves the scripts work in an isolated directory. MIT licensed, Python 3.9+, standard library only, offline.
+
+## Why it exists
+
+A scheduled agent can report success after a 429, an empty answer, or a skipped main task. Exit code 0 does not prove the work happened. Self-improvement loops keep changes when a noisy score rises; that is uncontrolled multiple comparisons, where the proposer gets attention and the acceptor is ignored. Installing an audit tool and never running it is the same as not installing it.
+
+## What the scripts do
+
+`cron_watchdog.py` reads cron/jobs.json and cron/executions.db. It is read-only and never edits cron config. Five checks: job enabled but no execution record; never succeeded after multiple failures; failure rate over the last 10 runs; schedule time passed; no heartbeat configured. One failure in three monthly runs is treated as noise, not a disease. A job whose first scheduled run has not arrived is OK, not RED. Flags: default human-readable, --strict (RED gives exit 1), --json.
+
+`accept_gate.py` is the acceptor for self-modification. It does not judge whether a change is good; it checks whether evidence exists that could judge it. Two accepted evidence types: a paired A/B artifact (same scenario, with/without, positions swapped, blind judge, control pair) or a rerunnable probe command. Without evidence it exits 2. With evidence it appends to persona/accept-gate.jsonl. The --check flag prints the honest wiring state, including "no caller" when nothing invokes the gate.
+
+`selfcheck.py` runs five checks in a temporary home directory: standalone import with no hardcoded paths, cron check produces structured output, accept gate refuses without evidence, accept gate records with a probe, test ledger cleaned up. All five pass means the install is live. It deletes the test ledger it writes.
+
+## Verification result
+
+At packaging time, selfcheck passed 5/5 in a temporary directory. Four core files were downloaded from the published repository and compared byte-for-byte with local copies; they matched.
+
+## What it does not do
+
+It does not repair persona drift or tone. It does not install itself into an agent; scripts must be wired to a hook or cron. It does not score whether a change is true or good, only whether evidence exists.
+
+## Home directory resolution
+
+HERMES_HOME environment variable, then %LOCALAPPDATA%\hermes, then ~/.hermes. No hardcoded usernames or drive letters.
+
+## Related
+
+agent-self-audit verifies that an installed guardrail is actually used. agent-delivery-gate verifies that a deliverable was really checked. These three repos form one chain against agent self-deception.
+
+Repository: https://github.com/mike22890/agent-audit-kit
+License: MIT
